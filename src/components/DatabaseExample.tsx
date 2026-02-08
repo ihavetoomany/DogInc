@@ -30,6 +30,12 @@ export const DatabaseExample: React.FC = () => {
       setNotes(allNotes);
     } catch (error) {
       console.error('Failed to load notes:', error);
+      // If table doesn't exist, wait a bit and retry (migrations might still be running)
+      if (error instanceof Error && error.message.includes('no such table')) {
+        setTimeout(() => {
+          loadNotes();
+        }, 1000);
+      }
     }
   };
 

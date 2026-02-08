@@ -1,11 +1,16 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { mmkvAdapter } from './storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /**
  * App Store
- * Global Zustand store with MMKV persistence.
- * Use for local/UI state that needs to survive app restarts.
+ * Global Zustand store with AsyncStorage persistence.
+ * Compatible with Expo Go (no native code required).
+ * 
+ * NOTE: For better performance, you can switch to MMKV by:
+ * 1. Using a development build (expo-dev-client)
+ * 2. Installing: npx expo install react-native-mmkv
+ * 3. Updating storage.ts to use MMKV
  */
 
 // Define your store state interface
@@ -33,7 +38,7 @@ interface AppState {
 }
 
 /**
- * Create the store with MMKV persistence
+ * Create the store with AsyncStorage persistence
  */
 export const useAppStore = create<AppState>()(
   persist(
@@ -62,8 +67,8 @@ export const useAppStore = create<AppState>()(
       hideSnackbar: () => set({ isSnackbarVisible: false, snackbarMessage: '' }),
     }),
     {
-      name: 'app-store', // Key in MMKV storage
-      storage: createJSONStorage(() => mmkvAdapter),
+      name: 'app-store', // Key in AsyncStorage
+      storage: createJSONStorage(() => AsyncStorage),
       // Only persist specific keys (exclude transient UI state)
       partialize: (state) => ({
         count: state.count,
@@ -86,6 +91,6 @@ export const useAppStore = create<AppState>()(
  *     login: (user, token) => set({ user, token }),
  *     logout: () => set({ user: null, token: null }),
  *   }),
- *   { name: 'auth-store', storage: createJSONStorage(() => mmkvAdapter) }
+ *   { name: 'auth-store', storage: createJSONStorage(() => AsyncStorage) }
  * ));
  */

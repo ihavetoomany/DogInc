@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
-import { PaperProvider } from 'react-native-paper';
+import React, { useEffect, useState } from 'react';
+import { useColorScheme, View, ActivityIndicator } from 'react-native';
+import { PaperProvider, Text } from 'react-native-paper';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { lightTheme, darkTheme } from '@/theme/paperTheme';
@@ -37,15 +37,21 @@ const queryClient = new QueryClient({
 export const AppProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const systemColorScheme = useColorScheme();
   const isDarkMode = useAppStore((state) => state.isDarkMode);
+  const [dbReady, setDbReady] = useState(false);
 
   // Initialize database on mount
   useEffect(() => {
     const initDatabase = async () => {
       try {
+        console.log('🔄 Initializing database...');
         await runMigrations();
         console.log('✅ Database initialized');
+        setDbReady(true);
       } catch (error) {
         console.error('❌ Database initialization failed:', error);
+        // Still set ready to true to allow app to continue
+        // User will see error in UI if database operations fail
+        setDbReady(true);
       }
     };
 
@@ -55,6 +61,20 @@ export const AppProviders: React.FC<{ children: React.ReactNode }> = ({ children
   // Determine theme based on user preference or system setting
   // Priority: User preference > System preference
   const theme = isDarkMode ?? systemColorScheme === 'dark' ? darkTheme : lightTheme;
+
+  // Show loading screen while database initializes
+  if (!dbReady) {
+    return (
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <PaperProvider theme={theme}>
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <ActivityIndicator size="large" />
+            <Text style={{ marginTop: 16 }}>Initializing database...</Text>
+          </View>
+        </PaperProvider>
+      </GestureHandlerRootView>
+    );
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

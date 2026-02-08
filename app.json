@@ -11,7 +11,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.yourcompany.reactnativestarter"
@@ -34,7 +36,9 @@
         {
           "enableFTS": true
         }
-      ]
+      ],
+      "expo-asset",
+      "expo-font"
     ],
     "scheme": "reactnativestarter",
     "experiments": {

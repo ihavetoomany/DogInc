@@ -1,29 +1,43 @@
-import { MMKV } from 'react-native-mmkv';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /**
- * MMKV Storage Instance
- * Fast, synchronous key-value storage (10-30x faster than AsyncStorage)
+ * Storage Adapter for Zustand
+ * 
+ * NOTE: This uses AsyncStorage which works with Expo Go.
+ * For better performance, you can switch to MMKV by:
+ * 1. Installing: npx expo install react-native-mmkv
+ * 2. Using a development build (expo-dev-client)
+ * 3. Replacing this file with the MMKV version
  */
-
-export const storage = new MMKV({
-  id: 'app-storage',
-  // Optional encryption key (uncomment for encrypted storage)
-  // encryptionKey: 'your-encryption-key-here',
-});
 
 /**
- * Zustand MMKV Adapter
- * Makes Zustand stores persist to MMKV
+ * AsyncStorage Adapter for Zustand
+ * Compatible with Expo Go (no native code required)
  */
-export const mmkvAdapter = {
-  getItem: (name: string): string | null => {
-    const value = storage.getString(name);
-    return value ?? null;
+export const storageAdapter = {
+  getItem: async (name: string): Promise<string | null> => {
+    try {
+      return await AsyncStorage.getItem(name);
+    } catch (error) {
+      console.error('Error reading from storage:', error);
+      return null;
+    }
   },
-  setItem: (name: string, value: string): void => {
-    storage.set(name, value);
+  setItem: async (name: string, value: string): Promise<void> => {
+    try {
+      await AsyncStorage.setItem(name, value);
+    } catch (error) {
+      console.error('Error writing to storage:', error);
+    }
   },
-  removeItem: (name: string): void => {
-    storage.delete(name);
+  removeItem: async (name: string): Promise<void> => {
+    try {
+      await AsyncStorage.removeItem(name);
+    } catch (error) {
+      console.error('Error removing from storage:', error);
+    }
   },
 };
+
+// For backward compatibility, export as mmkvAdapter
+export const mmkvAdapter = storageAdapter;
