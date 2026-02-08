@@ -7,9 +7,9 @@
 // Brand Colors
 export const colors = {
   // Primary brand color (used for main CTAs, active states)
-  primary: '#6750A4', // Purple
-  primaryLight: '#EADDFF',
-  primaryDark: '#21005D',
+  primary: '#1976D2', // Blue
+  primaryLight: '#BBDEFB',
+  primaryDark: '#0D47A1',
 
   // Secondary brand color (used for accents, less prominent actions)
   secondary: '#625B71',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, Platform, ScrollView } from 'react-native';
+import { View, StyleSheet, Platform, ScrollView, TouchableOpacity } from 'react-native';
 import { Appbar, Text, Card } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
@@ -123,6 +123,21 @@ export default function PaymentsScreen() {
     <>
       <Appbar.Header>
         <Appbar.Content title="Payments" />
+        <View style={styles.headerIconWrapper}>
+          <TouchableOpacity
+            style={styles.iconButton}
+            onPress={() => console.log('Notifications')}
+            activeOpacity={0.7}
+          >
+            <View style={styles.iconCircle}>
+              <MaterialCommunityIcons
+                name="bell"
+                size={24}
+                color="#000000"
+              />
+            </View>
+          </TouchableOpacity>
+        </View>
       </Appbar.Header>
       <ScrollView
         style={styles.container}
@@ -374,6 +389,25 @@ const styles = StyleSheet.create({
   },
   handledSection: {
     marginTop: 32,
+  },
+  headerIconWrapper: {
+    paddingRight: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  iconButton: {
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  iconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   sectionHeader: {
     color: '#000000',
