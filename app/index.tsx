@@ -2,8 +2,8 @@ import { Redirect } from 'expo-router';
 
 /**
  * Index Route
- * Redirects to the home tab
+ * Redirects to the tabs (Payments)
  */
 export default function Index() {
-  return <Redirect href="/(tabs)" />;
+  return <Redirect href="/(tabs)/payments" />;
 }
